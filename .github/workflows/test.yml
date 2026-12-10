@@ -198,7 +198,7 @@ jobs:
           if ( ! [string]::IsNullOrEmpty( $env:INPUT_PROJECT ) ) {
             $projects = @( $projects | where Name -eq $env:INPUT_PROJECT )
 
-            if ($objects.Count -eq 0) {
+            if ($projects.Count -eq 0) {
               if ($error_if_test_project_not_exist) {
                 "::error::The test project for '${env:INPUT_PROJECT}' does not exist."
                 exit 1
