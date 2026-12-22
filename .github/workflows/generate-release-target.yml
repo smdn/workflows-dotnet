@@ -314,6 +314,7 @@ jobs:
       - name: Build ${{ steps.package-info.outputs.package_id }}
         shell: pwsh
         env:
+          INPUT_PACKAGE_COMMIT_SHA: ${{ github.sha }}
           INPUT_PACKAGE_BRANCH: ${{ steps.package-info.outputs.package_branch }}
           INPUT_PACKAGE_SOURCE_DIR: ${{ steps.package-info.outputs.package_source_dir }}
         run: |
@@ -327,6 +328,7 @@ jobs:
             '--configuration', 'Release',
             '--nologo',
             '-consoleLoggerParameters:NoSummary',
+            "/p:RepositoryCommit=${env:INPUT_PACKAGE_COMMIT_SHA}",
             "/p:RepositoryBranch=${env:INPUT_PACKAGE_BRANCH}",
             $env:INPUT_PACKAGE_SOURCE_DIR
           )
@@ -361,6 +363,7 @@ jobs:
         id: pack
         shell: pwsh
         env:
+          INPUT_PACKAGE_COMMIT_SHA: ${{ github.sha }}
           INPUT_PACKAGE_BRANCH: ${{ steps.package-info.outputs.package_branch }}
           INPUT_PACKAGE_SOURCE_DIR: ${{ steps.package-info.outputs.package_source_dir }}
           INPUT_PACKAGE_ID: ${{ steps.package-info.outputs.package_id }}
@@ -371,6 +374,7 @@ jobs:
             '--configuration', 'Release',
             '--nologo',
             '--no-build',
+            "/p:RepositoryCommit=${env:INPUT_PACKAGE_COMMIT_SHA}",
             "/p:RepositoryBranch=${env:INPUT_PACKAGE_BRANCH}",
             $env:INPUT_PACKAGE_SOURCE_DIR
           )
